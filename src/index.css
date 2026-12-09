@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. Two themes share one set of names, so components only
+  ever use semantic classes (bg-column, text-muted, ...).
+  Dark is the default and follows the plum Jira board this was modeled on.
+*/
+/*
+  Brand: Navy #14213D, Cream #F4EDE0, Coral #FF6B5B.
+  Look: a soft coral glow behind ribbed glass, with frosted panels on top.
+  Surfaces are translucent so the glow shows through; .glass adds the blur.
+  Coral buttons use navy text (5.6:1). Coral *text* on cream is too faint,
+  so links and active states use a deeper coral in light mode.
+*/
+:root,
+[data-theme="dark"] {
+  --app: rgb(10 18 38 / 0.55);       /* top bar + sidebar glass */
+  --canvas: #14213d;                 /* navy base under the glow */
+  --column: rgb(255 255 255 / 0.05);
+  --column-over: rgb(255 107 91 / 0.14);
+  --card: rgb(24 38 70 / 0.78);
+  --card-hover: rgb(34 50 88 / 0.86);
+  --raised: rgb(20 32 60 / 0.86);    /* menus, modals, drawer */
+  --input: rgb(8 15 32 / 0.45);
+  --line: rgb(255 255 255 / 0.10);
+  --line-strong: rgb(255 255 255 / 0.20);
+  --text: #f4ede0;                   /* cream */
+  --muted: #c4bdb0;
+  --faint: #959aab;
+  --primary: #ff6b5b;                /* coral */
+  --primary-hover: #ff8576;
+  --primary-ink: #14213d;
+  --primary-text: #ff8a7c;
+  --focus: #ff8576;
+  --danger: #ff5c6c;
+  --warning: #f2b84b;
+  --success: #4fc99a;
+  --info: #7cb0ff;
+  --glow-coral: rgb(255 107 91 / 0.68);
+  --glow-cool: rgb(150 170 215 / 0.30);
+  --rib-light: rgb(255 255 255 / 0.055);
+  --rib-dark: rgb(0 0 0 / 0.14);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --shadow-lift: 0 18px 40px -10px rgb(4 10 24 / 0.65), 0 0 0 1px rgb(255 255 255 / 0.08);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --app: rgb(255 252 246 / 0.55);
+  --canvas: #f4ede0;                 /* cream base */
+  --column: rgb(255 255 255 / 0.42);
+  --column-over: rgb(255 107 91 / 0.14);
+  --card: rgb(255 253 248 / 0.92);
+  --card-hover: rgb(255 255 255 / 0.98);
+  --raised: rgb(255 252 246 / 0.9);
+  --input: rgb(255 255 255 / 0.7);
+  --line: rgb(20 33 61 / 0.10);
+  --line-strong: rgb(20 33 61 / 0.20);
+  --text: #14213d;                   /* navy */
+  --muted: #4a5570;
+  --faint: #6f7589;
+  --primary: #ff6b5b;
+  --primary-hover: #f2523f;
+  --primary-ink: #14213d;
+  --primary-text: #c2402f;
+  --focus: #e0503f;
+  --danger: #c8283a;
+  --warning: #9a5b00;
+  --success: #17794f;
+  --info: #2e5fb8;
+  --glow-coral: rgb(255 107 91 / 0.30);
+  --glow-cool: rgb(20 33 61 / 0.14);
+  --rib-light: rgb(255 255 255 / 0.35);
+  --rib-dark: rgb(20 33 61 / 0.04);
+  --shadow: 0 1px 2px rgb(20 33 61 / 0.08), 0 0 0 1px rgb(20 33 61 / 0.05);
+  --shadow-lift: 0 18px 40px -10px rgb(20 33 61 / 0.25), 0 0 0 1px rgb(20 33 61 / 0.08);
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-app: var(--app);
+  --color-canvas: var(--canvas);
+  --color-column: var(--column);
+  --color-column-over: var(--column-over);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-raised: var(--raised);
+  --color-input: var(--input);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-text: var(--primary-text);
+  --color-focus: var(--focus);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-info: var(--info);
+
+  --shadow-card: var(--shadow);
+  --shadow-lift: var(--shadow-lift);
+
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+  --animate-pop: pop 140ms ease-out;
+  --animate-slide-in: slide-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade: fade 150ms ease-out;
+  --animate-toast: toast 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-in {
+    from { transform: translateX(24px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes toast {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+html, body, #root { height: 100%; }
+
+/* Glowing background with a fluted-glass texture, fixed behind everything */
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 60% at 58% 64%, var(--glow-coral), transparent 72%),
+    radial-gradient(38% 45% at 16% 18%, var(--glow-cool), transparent 70%),
+    radial-gradient(45% 50% at 92% 8%, var(--glow-cool), transparent 70%),
+    var(--canvas);
+}
+.app-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--rib-light) 0px,
+    transparent 3px,
+    var(--rib-dark) 6px,
+    transparent 9px
+  );
+}
+
+/* Frosted glass panel */
+.glass {
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* In the base layer so a component's own focus style (e.g. inputs) can override it */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+  }
+}
+
+::selection { background: color-mix(in srgb, var(--primary) 35%, transparent); }
+
+/* Thin scrollbars that match the surface instead of the OS default */
+* { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.6; cursor: pointer; }
+[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.85); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
